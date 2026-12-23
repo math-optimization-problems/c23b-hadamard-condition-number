@@ -1,0 +1,191 @@
+version: "v0.4"
+
+project:
+  name: "Bounds 1/4 <= C_23b <= 1/2 for Approximate Hadamard Condition Numbers"
+  description: >-
+    Lean 4.36.0 formalization of the bounds 5/23 < 1/4 <= C_23b <= 1/2 on the
+    condition-number decay exponent C_23b for n x n sign matrices with entries
+    in {-1, 1} (teorth/optimizationproblems constant 23b). Proves subpolynomial
+    Hadamard order gaps n <= m <= n + n^eps via parity-driven Dirichlet
+    pigeonhole on log_2 5, greedy positive sums of Golay lengths 2^a * 10^b,
+    and a 4t-block Clifford-Sylvester Hadamard lift of order 2^(4t+3) * p;
+    combines these with block orthogonalization M = D + C (I - A)^(-1) B and
+    finite-space 2p-th moment closed-walk trace rounding to establish
+    1/4 <= C_23b, together with the odd-order Bhatia-Davis upper bound
+    C_23b <= 1/2.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05B20"
+    - "15A12"
+    - "15B34"
+
+sources:
+  - title: "Optimization problems, constant 23b: Rate at which kappa(n) approaches 1"
+    authors:
+      - "Damek Davis"
+      - "Paata Ivanisvili"
+      - "Terence Tao"
+    type: "web discussion"
+    id: "https://teorth.github.io/optimizationproblems/constants/23b.html"
+    relationship: "background"
+    note: >-
+      Problem catalog defining C_23b and recording prior unstarred lower
+      bounds (17/92, 5/23), starred 1/4* lower bounds, and the 1/2 upper bound.
+  - title: "Asymptotically optimal approximate Hadamard matrices"
+    authors:
+      - "Boris Alexeev"
+      - "John Jasper"
+      - "Dustin G. Mixon"
+    type: "paper"
+    id: "https://arxiv.org/abs/2511.14653"
+    relationship: "adapts"
+    note: >-
+      Introduces Problem 11 (constant C_23b), the orthogonalization map
+      M = D + C (I - A)^(-1) B (Lemmas 3 and 4), and random sign rounding
+      (Theorem 1). The present work adapts Lemmas 3 and 4 directly and replaces
+      Matrix Bernstein with a finite closed-walk trace moment argument.
+  - title: "Signed groups, sequences, and the asymptotic existence of Hadamard matrices"
+    authors:
+      - "Robert Craigen"
+    type: "paper"
+    id: "doi:10.1016/0097-3165(95)90002-0"
+    relationship: "adapts"
+    note: >-
+      Published in J. Combin. Theory Ser. A 71 (1995), 241-254. Adapts the
+      signed-group Hadamard lift of sums of Golay sequence lengths into an
+      explicit 4t-block Clifford-Sylvester construction of order 2^(4t+3) * p.
+  - title: "Complementary series"
+    authors:
+      - "Marcel J. E. Golay"
+    type: "paper"
+    id: "doi:10.1109/tit.1961.1057620"
+    relationship: "background"
+    note: >-
+      Published in IRE Trans. Inform. Theory 7 (1961), 82-87; introduces Golay
+      complementary pairs of lengths 2^a * 10^b.
+  - title: "Rigorous lower bounds for constants 16a, 20a, 20c and 70a, and an upper bound for 23b"
+    authors:
+      - "V. Patankar"
+    type: "other"
+    id: "https://github.com/vidigoat/optimization-records/tree/main/tao"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the odd-order Bhatia-Davis eigenvalue variance argument giving
+      C_23b <= 1/2.
+  - title: "Condition-number decay lower bound for constant 23b"
+    authors:
+      - "J. Linge"
+    type: "other"
+    id: "https://github.com/Jacklinge12/c23b-condition-number-decay-lower-bound"
+    relationship: "background"
+    note: >-
+      Prior unstarred lower bound 5/23 <= C_23b (independently written up as
+      [DoC2026]), strictly exceeded by 5/23 < C_23b.
+  - title: "Sparse multi-base representations and asymptotic existence of Hadamard matrices"
+    authors:
+      - "Joshua Mark"
+    type: "paper"
+    id: "https://aixiv.online/abs/2611.00465"
+    relationship: "background"
+    note: >-
+      Unrefereed preprint listed as starred 1/4* in the catalog via multi-base
+      representations and Craigen's Hadamard gap estimate.
+  - title: "Hadamard orders in short intervals"
+    authors:
+      - "Alexander Kolpakov"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.00445"
+    relationship: "background"
+    note: >-
+      Unrefereed preprint listed as starred 1/4* in the catalog via friable-number
+      Waring bounds and Butson towers.
+  - title: "Exact rational/integer certificate for C_23b"
+    authors:
+      - "Nakul Tiruviluamala"
+    type: "other"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/8ec6c94fb57106e6fe25f2309fe52d63da0a9ab6/C_23b_v2"
+    relationship: "background"
+    note: >-
+      Unrefereed derivation and standalone verifier listed as starred 1/4* in
+      the catalog via Baker-Wustholz covering of 2^u * 10^v.
+
+related_formalizations:
+  - id: "https://github.com/sashakolpakov/butson_towers"
+    relationship: "independent"
+    note: >-
+      Independent Lean 4 development accompanying [Kol2026] based on Butson
+      towers and Drappeau-Shao friable-number bounds. The present package
+      proves 1/4 <= C_23b <= 1/2 directly via elementary Dirichlet pigeonhole
+      on log_2 5, Golay-Clifford Hadamard lifts, and finite closed-walk trace
+      rounding.
+
+status:
+  scope: >-
+    Three theorems in namespace Constant23b are matched between Challenge.lean
+    and Solution.lean: Constant23b.c23b_lower_bound (1/4 <= C23b),
+    Constant23b.c23b_gt_5_div_23 (5/23 < C23b), and
+    Constant23b.c23b_upper_bound (C23b <= 1/2). Solution.lean and all imported
+    HadamardCond modules contain zero sorry placeholders; the three intentional
+    sorry placeholders in Challenge.lean are excluded from sorry_count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Assisted with Lean 4 formalization of the Golay-Clifford Hadamard lift,
+        Dirichlet pigeonhole subpolynomial Hadamard gap bound, block
+        orthogonalization, closed-walk trace moment rounding, and odd-order
+        Bhatia-Davis upper bound across the HadamardCond modules.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Statements and proofs are mechanically type-checked in Lean 4.36.0;
+    independent mathematical review has not been performed.
+
+fidelity:
+  divergences: >-
+    In Challenge.lean and HadamardCond/Statement.lean, singular values
+    sigmaMax and sigmaMin of a real n x n matrix A (n >= 1) are defined as
+    square roots of the maximum and minimum eigenvalues of A^H * A via
+    Matrix.IsHermitian.eigenvalues, condNumber takes values in ENNReal (with
+    top when sigmaMin = 0), and kappa 0 is set to 1 as a total-function
+    default unused in C23b. Subpolynomial growth is defined as |f n| <= n^delta
+    eventually for every delta > 0, matching Problem 11 of [AJM2025]. Relative
+    to the teorth/optimizationproblems constant 23b table, 1/4 = 0.25 improves
+    the unstarred lower bound 5/23 and matches the starred 1/4* entries
+    ([Mar2026], [Kol2026], [Tir2026-23b-v2]).
+
+alignment:
+  namespace: "Constant23b"
+  statements:
+    - source: "Lower bound 1/4 <= C_23b (Problem 11 of [AJM2025])"
+      lean: "Constant23b.c23b_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict improvement 5/23 < C_23b over [Lin2026]/[DoC2026]"
+      lean: "Constant23b.c23b_gt_5_div_23"
+      module: "Solution"
+      status: "proved"
+    - source: "Upper bound C_23b <= 1/2 ([Pat2026])"
+      lean: "Constant23b.c23b_upper_bound"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib4.

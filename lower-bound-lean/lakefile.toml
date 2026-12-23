@@ -1,0 +1,29 @@
+name = "hadamard_cond_c23b"
+version = "0.1.0"
+description = "Lean 4 proof of 1/4 <= C_23b <= 1/2 for the Hadamard condition number decay exponent"
+license = "MIT"
+keywords = ["math", "combinatorics", "hadamard-matrices", "condition-number"]
+defaultTargets = ["HadamardCond", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "HadamardCond"
+globs = ["HadamardCond.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

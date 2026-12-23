@@ -88,8 +88,7 @@ sources:
     id: "https://github.com/Jacklinge12/c23b-condition-number-decay-lower-bound"
     relationship: "background"
     note: >-
-      Prior unstarred lower bound 5/23 <= C_23b (independently written up as
-      [DoC2026]), strictly exceeded by 5/23 < C_23b.
+      Prior unstarred lower bound 5/23.
   - title: "Sparse multi-base representations and asymptotic existence of Hadamard matrices"
     authors:
       - "Joshua Mark"
@@ -147,16 +146,11 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Assisted with Lean 4 formalization of the Golay-Clifford Hadamard lift,
-        Dirichlet pigeonhole subpolynomial Hadamard gap bound, block
-        orthogonalization, closed-walk trace moment rounding, and odd-order
-        Bhatia-Davis upper bound across the HadamardCond modules.
+        AI assisted with the Lean 4 construction, analysis, and verification
+        across the HadamardCond modules.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Statements and proofs are mechanically type-checked in Lean 4.36.0;
-    independent mathematical review has not been performed.
 
 fidelity:
   divergences: >-

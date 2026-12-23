@@ -8,7 +8,7 @@ Lean 4.36.0 (`Mathlib v4.36.0`) formalization of the bounds $5/23 < 1/4 \le C_{2
 | :--- | :--- | :--- | :--- |
 | [`lower-bound-lean/`](lower-bound-lean/) | $5/23 < 1/4 \le C_{23b} \le 1/2$ | `Constant23b.c23b_lower_bound`, `Constant23b.c23b_gt_5_div_23`, `Constant23b.c23b_upper_bound` | `lower-bound-lean/comparator.json` |
 
-This improves the prior unstarred lower bound $5/23 \approx 0.21739$ (`[Lin2026]` / `[DoC2026]`) to $1/4 = 0.25$ and matches the starred catalog lower bounds of $1/4^*$ (`[Mar2026]`, `[Kol2026]`, `[Tir2026-23b-v2]`, marked `*` for limited independent verification under the catalog convention). It also formalizes the odd-order upper bound $C_{23b} \le 1/2$ (`[Pat2026]`). The present formalization is `unreviewed`.
+This improves the prior unstarred lower bound $5/23 \approx 0.21739$ (`[Lin2026]`, and independently `[DoC2026]` by DreamingOfClouds in the catalog entry `constants/23b.html#DoC2026`) to $1/4 = 0.25$ and matches the starred catalog lower bounds of $1/4^*$ (`[Mar2026]`, `[Kol2026]`, `[Tir2026-23b-v2]`, marked `*` for limited independent verification under the catalog convention). It also formalizes the odd-order upper bound $C_{23b} \le 1/2$ (`[Pat2026]`). Bracketed keys correspond to the entries in `lower-bound-lean/formalization.yaml` (`sources`). The present formalization is `unreviewed`.
 
 ## Verification & Checksums
 

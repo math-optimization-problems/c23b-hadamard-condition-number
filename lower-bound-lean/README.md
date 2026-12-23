@@ -6,7 +6,7 @@ $$\frac{5}{23} < \frac{1}{4} \le C_{23b} \le \frac{1}{2}$$
 
 for `teorth/optimizationproblems` constant `23b` ([constants/23b.html](https://teorth.github.io/optimizationproblems/constants/23b.html)), where $\kappa(n) := \min_{A \in \{\pm 1\}^{n \times n}} \sigma_{\max}(A) / \sigma_{\min}(A)$ (singular matrices have condition number $+\infty$) and $C_{23b}$ is the supremum of all $\alpha \in \mathbb{R}$ such that $\kappa(n) = 1 + f(n) / n^\alpha$ for all $n \ge 1$ for some subpolynomial function $f : \mathbb{N} \to \mathbb{R}$ ($|f(n)| \le n^\delta$ eventually for every $\delta > 0$).
 
-The lower bound $1/4 = 0.25$ strictly improves the prior unstarred bound $5/23 \approx 0.21739$ (`[Lin2026]`, `[DoC2026]`) and matches the starred catalog entries $1/4^*$ (`[Mar2026]`, `[Kol2026]`, `[Tir2026-23b-v2]`, marked `*` for limited independent verification under the catalog convention). The upper bound $C_{23b} \le 1/2$ formalizes the odd-order Bhatia-Davis argument (`[Pat2026]`). The present formalization is `unreviewed`.
+The lower bound $1/4 = 0.25$ strictly improves the prior unstarred bound $5/23 \approx 0.21739$ (`[Lin2026]`, and independently `[DoC2026]` by DreamingOfClouds in `constants/23b.html#DoC2026`) and matches the starred catalog entries $1/4^*$ (`[Mar2026]`, `[Kol2026]`, `[Tir2026-23b-v2]`, marked `*` for limited independent verification under the catalog convention). The upper bound $C_{23b} \le 1/2$ formalizes the odd-order Bhatia-Davis argument (`[Pat2026]`). Bracketed keys correspond to the entries in `formalization.yaml` (`sources`). The present formalization is `unreviewed`.
 
 ## Main Statements
 

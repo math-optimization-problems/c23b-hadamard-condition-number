@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Approximate Hadamard Condition-Number Decay: Lower Bound C_23b >= 1/4"
+  description: >-
+    Lean 4.36.0 / Mathlib v4.36.0 formalization proving that the optimal decay exponent
+    C_23b for the minimal condition number kappa(n) of n x n sign matrices satisfies
+    C_23b >= 1/4 (constant 23b in teorth/optimizationproblems). Improves the
+    unstarred lower bound 5/23 (~0.21739, [Lin2026]) and independently proves the
+    starred exponent 1/4* (also obtained in [Mar2026], [Kol2026], and [Tir2026-23b-v2]
+    via different Hadamard-gap arguments).
+    Uses length-2 and length-10 Golay pairs with Turyn's product rule, an explicit
+    Clifford-Golay Hadamard construction of order 2^(4w+3) q, Kronecker pigeonhole density
+    of log_2(5) for subpolynomial Hadamard gaps, block orthogonalization, and a high
+    even-moment trace method for the rounding error.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B20"
+    - "15A12"
+
+sources:
+  - title: "Optimization problems: constant 23b (Rate at which kappa(n) approaches 1)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/23b.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/23b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and definition of constant 23b."
+  - title: "Asymptotically optimal approximate Hadamard matrices"
+    authors:
+      - "B. Alexeev"
+      - "J. Jasper"
+      - "D. G. Mixon"
+    id: "https://arxiv.org/abs/2511.14653"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Introduces Problem 11 and the orthogonalization plus random-rounding method achieving 1/4 conditionally on Hadamard gaps."
+  - title: "Condition-number decay lower bound for constant 23b"
+    authors:
+      - "J. Linge"
+    id: "https://github.com/Jacklinge12/c23b-condition-number-decay-lower-bound"
+    type: "other"
+    location: "https://github.com/Jacklinge12/c23b-condition-number-decay-lower-bound"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed proof and Python verification scripts establishing the prior unstarred lower bound C_23b >= 5/23 (~0.21739)."
+  - title: "Sparse multi-base representations and asymptotic existence of Hadamard matrices"
+    authors:
+      - "J. Mark"
+    id: "https://aixiv.online/abs/2611.00465"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed preprint deriving subpolynomial Hadamard gaps via Krenn-Suppakitpaisarn-Wagner 2^a 10^b representations and yielding C_23b >= 1/4*; this Lean proof obtains 1/4 independently using Kronecker pigeonhole density of log_2(5) and a Clifford-Golay construction."
+  - title: "Hadamard orders in short intervals"
+    authors:
+      - "A. Kolpakov"
+    id: "https://hexagonmath.org/2612.00445"
+    type: "paper"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed preprint establishing stronger Hadamard-order gaps via Drappeau-Shao and yielding C_23b >= 1/4*; this Lean proof obtains 1/4 independently via Kronecker pigeonhole density of log_2(5)."
+  - title: "Exact rational/integer certificate for C_23b"
+    authors:
+      - "N. Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/8ec6c94fb57106e6fe25f2309fe52d63da0a9ab6/C_23b_v2"
+    type: "other"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Independent 2^u 10^v greedy-covering (Baker-Wustholz) and Golay-sequence route yielding C_23b >= 1/4*; this Lean proof obtains 1/4 independently via Kronecker pigeonhole density of log_2(5) and a Clifford-Golay construction."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Lean 4.36.0 formalization of the Clifford-Golay Hadamard construction, Kronecker gap argument, block orthogonalization, and trace-moment rounding proof."
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+status:
+  scope: >-
+    Proves ApproxHadamard.lower_bound ((1 : â„? / 4 <= C23b) in Lean 4.36.0 with
+    Mathlib v4.36.0. The only sorry stub is the comparator placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ApproxHadamard.lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+alignment:
+  mode: "full"
+  namespace: "ApproxHadamard"
+  statements:
+    - source: "teorth/optimizationproblems constant 23b, approximate Hadamard condition-number decay exponent"
+      lean: "ApproxHadamard.lower_bound"
+      module: "Solution"
+      status: "proved"

@@ -97,7 +97,7 @@ review:
 
 status:
   scope: >-
-    Proves ApproxHadamard.lower_bound ((1 : â„? / 4 <= C23b) in Lean 4.36.0 with
+    Proves ApproxHadamard.lower_bound ((1 : â„) / 4 <= C23b) in Lean 4.36.0 with
     Mathlib v4.36.0. The only sorry stub is the comparator placeholder in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0

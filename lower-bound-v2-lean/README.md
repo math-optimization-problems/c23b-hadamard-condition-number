@@ -1,4 +1,4 @@
-# Approximate Hadamard Condition-Number Decay: Lower Bound `C₂₃b �?1/4`
+# Approximate Hadamard Condition-Number Decay: Lower Bound `C₂₃b ≥ 1/4`
 
 A Lean `v4.36.0` / Mathlib `v4.36.0` formalization proving that the optimal decay
 exponent $C_{23b}$ for the minimal condition number $\kappa(n)$ of $n \times n$
@@ -32,7 +32,7 @@ starred bound $1/4\text{*}$ (also obtained via different Hadamard-gap arguments 
 
 ## Main Theorem (`Challenge.lean` / `Solution.lean`)
 
-- `ApproxHadamard.lower_bound`: `(1 : �? / 4 �?C23b`.
+- `ApproxHadamard.lower_bound`: `(1 : ℝ) / 4 ≤ C23b`.
 
 ## References
 
